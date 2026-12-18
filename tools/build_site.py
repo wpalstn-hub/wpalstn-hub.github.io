@@ -63,6 +63,10 @@ if out.exists():
 for name in ("index.html", "style.css", "calc.js"):
     text = (src / name).read_text(encoding="utf-8").replace("{{SITE_URL}}", site_url)
     (out / name).write_text(text, encoding="utf-8")
+# IndexNow key file (32 hex chars + .txt) must stay at the site root
+for key_file in src.glob("*.txt"):
+    if re.fullmatch(r"[0-9a-f]{32}\.txt", key_file.name):
+        shutil.copy(key_file, out / key_file.name)
 
 pages = [site_url + "/"]
 for md_name, html_name, desc in GUIDES:
